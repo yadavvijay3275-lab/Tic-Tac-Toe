@@ -1,6 +1,6 @@
 let boxes = document.querySelectorAll(".box");
 let restartBtn = document.querySelector(".restart");
-let newGamebtn = document.querySelector(".new");
+let newGameBtn = document.querySelector(".new");
 
 let msg = document.querySelector("#msg");
 let msgContainer = document.querySelector(".msgcontainer");
@@ -14,34 +14,43 @@ let gameOver = false;
 let xScore = 0;
 let oScore = 0;
 
+// All winning patterns
 const winPatterns = [
-    [0,1,2],
-    [3,4,5],
-    [6,7,8],
-    [0,3,6],
-    [1,4,7],
-    [2,5,8],
-    [0,4,8],
-    [2,4,6]
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
 ];
 
+// Box click event
 boxes.forEach((box) => {
+
     box.addEventListener("click", () => {
 
-        if (box.innerText !== "" || gameOver) return;
+        if (box.innerText !== "" || gameOver) {
+            return;
+        }
 
         if (turnO) {
             box.innerText = "O";
             turnO = false;
-        } else {
+        }
+        else {
             box.innerText = "X";
             turnO = true;
         }
 
         checkWinner();
+
     });
+
 });
 
+// Check winner
 function checkWinner() {
 
     for (let pattern of winPatterns) {
@@ -54,43 +63,45 @@ function checkWinner() {
 
             if (p1 === p2 && p2 === p3) {
 
-                gameOver = true;
-
-                msg.innerText = p1 + " Wins!";
-                msgContainer.classList.remove("hide");
-
-                if (p1 === "X") {
-                    xScore++;
-                    scoreX.innerText = xScore;
-                } else {
-                    oScore++;
-                    scoreO.innerText = oScore;
-                }
-
+                showWinner(p1);
                 return;
             }
         }
     }
 
-    let filled = true;
-
-    boxes.forEach((box) => {
-        if (box.innerText === "") {
-            filled = false;
-        }
+    // Check draw
+    let allFilled = [...boxes].every((box) => {
+        return box.innerText !== "";
     });
 
-    if (filled) {
-        gameOver = true;
-        msg.innerText = "Match Draw";
+    if (allFilled) {
+        msg.innerText = "Game Draw!";
         msgContainer.classList.remove("hide");
+        gameOver = true;
     }
 }
 
-restartBtn.addEventListener("click", resetGame);
-newGamebtn.addEventListener("click",resetGame);
+// Show winner
+function showWinner(winner) {
 
-function resetGame() {
+    msg.innerText = "Winner: " + winner;
+
+    msgContainer.classList.remove("hide");
+
+    gameOver = true;
+
+    if (winner === "X") {
+        xScore++;
+        scoreX.innerText = xScore;
+    }
+    else {
+        oScore++;
+        scoreO.innerText = oScore;
+    }
+}
+
+// Enable boxes
+function enableBoxes() {
 
     boxes.forEach((box) => {
         box.innerText = "";
@@ -99,5 +110,28 @@ function resetGame() {
     turnO = true;
     gameOver = false;
 
-    msgContainer.classList.add("hide");
 }
+
+// Restart button
+restartBtn.addEventListener("click", () => {
+
+    enableBoxes();
+
+    msgContainer.classList.add("hide");
+
+});
+
+// New Game button
+newGameBtn.addEventListener("click", () => {
+
+    enableBoxes();
+
+    msgContainer.classList.add("hide");
+
+    xScore = 0;
+    oScore = 0;
+
+    scoreX.innerText = 0;
+    scoreO.innerText = 0;
+
+});

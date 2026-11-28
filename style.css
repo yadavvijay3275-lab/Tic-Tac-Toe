@@ -53,8 +53,8 @@ p{
     justify-content: center;
 }
 
-    /*Restart btw  */
-.restart{
+    /*NewGame btw  */
+.new{
     height: 35px;
     width: 85px;
     background-color: #7BC8C8;
@@ -110,8 +110,8 @@ p{
     display: none;
 }
 
-    /* New Button */
-.new{
+    /* Restart Button */
+.restart{
     height: 40px;
     width: 110px;
     margin-left: 40%;
