@@ -1,8 +1,8 @@
-# Tic-Tac-Toe
+# Tic Tac Toc
 
 ## 1. Project Overview
 
-**Tic Tac Toe** is a simple two-player browser-based game developed using **HTML, CSS, and JavaScript**.
+**Tic Tac Toc** is a simple two-player browser-based game developed using **HTML, CSS, and JavaScript**.
 
 The game provides a 3×3 grid where two players take turns placing **X** and **O**. The first player to complete a row, column, or diagonal with the same symbol wins the game.
 
@@ -13,7 +13,7 @@ The project is designed as a beginner-friendly web development project to demons
 
 The main objectives of this project are:
 
-* Create a functional Tic Tac Toe game for two players.
+* Create a functional Tic Tac Toc game for two players.
 * Implement game logic using JavaScript.
 * Provide a simple and easy-to-use interface.
 * Detect winning combinations automatically.
@@ -272,7 +272,7 @@ The game can exist in the following states:
 Recommended project structure:
 
 ```text
-tic-tac-toe/
+tic-tac-toc/
 │
 ├── index.html
 ├── style.css
@@ -346,7 +346,7 @@ The project will be considered successful when:
 
 ### Included
 
-* Two-player Tic Tac Toe
+* Two-player Tic Tac Toc
 * 3×3 board
 * X/O turn management
 * Winner detection
@@ -370,7 +370,7 @@ The project will be considered successful when:
 
 ## 16. Conclusion
 
-Tic Tac Toe is a beginner-friendly web application that demonstrates the practical use of **HTML, CSS, and JavaScript**.
+Tic Tac Toc is a beginner-friendly web application that demonstrates the practical use of **HTML, CSS, and JavaScript**.
 
 The project focuses on DOM manipulation, event handling, conditional logic, arrays, functions, game-state management, and interactive UI development.
 
